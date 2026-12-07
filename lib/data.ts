@@ -53,7 +53,7 @@ export const experience: Job[] = [
       "Integrated NDC airline flight search and booking, Zentrum hotel availability and rates, and Paymob payments, with commission-based pricing.",
       "Implemented JWT authentication, roles and permissions, real-time notifications with Laravel Reverb, booking vouchers, and queued hotel content sync jobs.",
       "Built the backend of Mogwharat, a Saudi multi-vendor gold & jewelry marketplace with live gold-based pricing, merchant subscriptions, MyFatoorah payments, SMSA shipping, and influencer commissions.",
-      "Built the backends of UGARIT, an AI translation platform with subscriptions and usage metering, and Voygo, an AI trip planner — both powered by Google Gemini with real-time updates over Laravel Reverb.",
+      "Built UGARIT end to end — Laravel API, React dashboard, landing page, and Flutter app for a multilingual AI translation platform — and the backend of Voygo, an AI trip planner, both powered by Google Gemini.",
       "Covered PlanGo's core booking and package flows with 100+ PHPUnit feature test files.",
     ],
   },
@@ -111,19 +111,27 @@ export const projects: Project[] = [
   {
     slug: "ugarit",
     name: "UGARIT",
-    tagline: "AI translation platform with subscriptions",
+    tagline: "Multilingual AI translation platform — full-stack build",
     company: "Data Pulse",
-    role: "Backend Developer",
+    role: "Full-stack Developer (Laravel, React, Flutter)",
     period: "2026",
     summary:
-      "Arabic/English AI translation platform for text, voice, images, and documents — with chat-style threads, subscription plans, usage limits, rewarded ads, and a real-time admin dashboard.",
+      "AI translation platform that translates text, voice, images, and documents between many languages with automatic language detection — built end to end: Laravel API, React admin dashboard, landing page, and Flutter mobile app.",
     description:
-      "UGARIT is an AI-powered translation app for the Saudi market. Users sign in with their phone number and translate text, speech, photos, and documents in chat-style threads, on a free ad-supported plan or paid ad-free plans. I built the Laravel backend behind the Flutter mobile app, the React admin dashboard, and the landing page — from the AI translation pipeline to subscriptions, usage metering, invoicing, and reports.",
+      "UGARIT is an AI-powered translation app for the Saudi market. Users sign in with their phone number and translate text, speech, photos, and documents between many languages in chat-style threads, on a free ad-supported plan or paid ad-free plans, with an Arabic and English interface. I built the whole product from A to Z: the Laravel backend, the React admin dashboard, the landing page, and the Flutter mobile app — from the AI translation pipeline to subscriptions, usage metering, invoicing, and reports.",
     liveUrl: "https://front.kazamiza.com/ugarit/",
     highlights: [
       {
+        title: "Flutter mobile app",
+        text: "Cross-platform app with phone sign-in, chat-style translation threads, voice recording and text-to-speech, history and favorites, subscriptions, ads, and push notifications in Arabic and English.",
+      },
+      {
+        title: "React dashboard & landing page",
+        text: "Admin dashboard in React and TypeScript with live alerts, roles, CMS, and reports, plus a bilingual marketing landing page.",
+      },
+      {
         title: "AI translation pipeline",
-        text: "Text, rewrite, voice, image, and document translation powered by Google Gemini, with structured JSON output validated against schemas and every AI request's cost logged.",
+        text: "Text, rewrite, voice, image, and document translation between many languages with automatic source-language detection, powered by Google Gemini, with structured JSON output validated against schemas and every AI request's cost logged.",
       },
       {
         title: "Subscriptions & invoicing",
@@ -143,7 +151,7 @@ export const projects: Project[] = [
       },
     ],
     integrations: ["Google Gemini AI", "Firebase Cloud Messaging", "Google AdMob", "Laravel Reverb"],
-    stack: ["Laravel 12", "PHP", "MySQL", "JWT", "Laravel Reverb", "Queues", "PHPUnit", "Google Gemini"],
+    stack: ["Laravel 12", "PHP", "MySQL", "React", "TypeScript", "Flutter", "Laravel Reverb", "Google Gemini"],
   },
   {
     slug: "voygo",
@@ -499,8 +507,8 @@ export const projects: Project[] = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["PHP", "SQL", "JavaScript", "HTML", "CSS"] },
-  { group: "Frameworks", items: ["Laravel", "Livewire", "Filament", "Blade", "Bootstrap"] },
+  { group: "Languages", items: ["PHP", "SQL", "JavaScript", "TypeScript", "Dart", "HTML", "CSS"] },
+  { group: "Frameworks", items: ["Laravel", "Livewire", "Filament", "Blade", "React", "Flutter", "Bootstrap"] },
   { group: "APIs & Auth", items: ["RESTful APIs", "JWT", "Sanctum", "OAuth (Google, Facebook, GitHub, LinkedIn)", "WebSockets / Reverb"] },
   { group: "Payments", items: ["Paymob", "MyFatoorah", "Stripe", "Moyasar", "Tabby", "PayPal"] },
   { group: "AI", items: ["LLM integration", "Structured AI output", "AI tool calling", "AI cost tracking", "Prompt engineering"] },
