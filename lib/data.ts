@@ -204,7 +204,7 @@ export const projects: Project[] = [
       "Bilingual travel booking platform with a smart recommendation engine that builds a complete, priced trip — flights, hotels, transfers, and a day-by-day program — from a traveller's preferences.",
     description:
       "PlanGo lets travellers book ready-made packages or generate a fully custom trip in one request. I built the Laravel backend that powers the customer app, the admin dashboard, and the travel provider portal — including the dynamic package engine, live flight and hotel integrations, payments, and real-time notifications.",
-    liveUrl: "https://front.kazamiza.com/plan-go/ar/",
+    liveUrl: "https://plango.sa/ar/",
     highlights: [
       {
         title: "Smart package recommendation engine",
