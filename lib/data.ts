@@ -508,6 +508,94 @@ export const projects: Project[] = [
   },
 ];
 
+// The interactive "Try the projects yourself" section on the home page.
+// "live" sites load in an iframe; "photo" sites block embedding (X-Frame-Options),
+// so they show full-page screenshots from /public/shots/<slug>-desktop.jpg and -phone.jpg.
+export type ShowcaseItem = { slug: string; short: string; embed: "live" | "photo"; points: string[] };
+
+export const showcase: ShowcaseItem[] = [
+  {
+    slug: "plan-go",
+    short: "Travel packages priced live",
+    embed: "live",
+    points: [
+      "A recommendation engine that scores destinations, chains them into a route and splits the nights.",
+      "Live NDC flights, Zentrum hotels and Paymob checkout with commission pricing.",
+      "Three APIs over 80+ models, covered by 100+ feature test files.",
+    ],
+  },
+  {
+    slug: "voygo",
+    short: "AI trip planner",
+    embed: "live",
+    points: [
+      "Gemini drafts day-by-day plans from structured prompts and JSON schemas.",
+      "Every suggested place is checked against Google Places before travellers see it.",
+      "A chat assistant that edits plans by calling backend tools, streamed over Reverb.",
+    ],
+  },
+  {
+    slug: "ugarit",
+    short: "AI translation, built end to end",
+    embed: "live",
+    points: [
+      "Text, voice, photo and document translation with automatic language detection.",
+      "I built the Laravel API, React dashboard, this landing page and the Flutter app.",
+      "Per-plan usage limits, subscriptions and bilingual PDF invoices.",
+    ],
+  },
+  {
+    slug: "mogwharat",
+    short: "Gold marketplace, live pricing",
+    embed: "live",
+    points: [
+      "Every product is re-priced from the day's gold rate for its karat, weight, making cost and margin.",
+      "Merchant subscriptions, MyFatoorah payments and SMSA shipping.",
+      "Wallets that release money to merchants and influencers on delivery.",
+    ],
+  },
+  {
+    slug: "jahzha",
+    short: "Compare 100+ shipping carriers",
+    embed: "photo",
+    points: [
+      "Carrier APIs behind one interface for rates, labels and tracking.",
+      "Monthly postpaid invoices that lock new shipments until they're paid.",
+      "The company dashboard and its roles and permissions.",
+    ],
+  },
+  {
+    slug: "afaq-alsyola",
+    short: "Classified ads with escrow",
+    embed: "live",
+    points: [
+      "The platform holds the buyer's payment until the deal is done, then pays the seller.",
+      "Brokered deals ship through the Jahzha API.",
+      "Migrated the old production database without losing any history.",
+    ],
+  },
+  {
+    slug: "sahrah-oud",
+    short: "Booking musicians and venues",
+    embed: "photo",
+    points: [
+      "Separate APIs for customers, service providers and venues, plus an admin panel.",
+      "Wallet escrow with commission and VAT, refunded on cancellation.",
+      "Daftra invoices issued by queued jobs that are safe to retry.",
+    ],
+  },
+  {
+    slug: "hisn",
+    short: "Azkar, books and reminders",
+    embed: "photo",
+    points: [
+      "Search that ignores Arabic diacritics and letter variants.",
+      "A library of books split into chapters, with audio and explanations.",
+      "Reminders pushed through Firebase by a scheduler that runs every minute.",
+    ],
+  },
+];
+
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["PHP", "SQL", "JavaScript", "TypeScript", "Dart", "HTML", "CSS"] },
   { group: "Frameworks", items: ["Laravel", "Livewire", "Filament", "Blade", "React", "Flutter", "Bootstrap"] },

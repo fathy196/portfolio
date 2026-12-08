@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowIcon } from "@/components/Icons";
-import { ogImages, projects, site } from "@/lib/data";
+import { ogImages, projects, showcase, site } from "@/lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -49,19 +48,16 @@ export default async function ProjectPage({ params }: Props) {
     ],
   };
 
+  const inShowcase = showcase.some((s) => s.slug === p.slug);
+
   return (
-    <article className="section project">
+    <article className="wrap case-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, crumbs]) }} />
       <nav aria-label="Breadcrumb" className="crumbs">
         <Link href="/">Home</Link> / <span aria-current="page">{p.name}</span>
       </nav>
-      <p className="eyebrow">
-        Case study · {p.company} · {p.period}
-      </p>
-      <h1>
-        {p.name}
-        <span className="h1-sub">{p.tagline}</span>
-      </h1>
+      <h1>{p.name}</h1>
+      <p className="tagline">{p.tagline}</p>
       <p className="lead">{p.description}</p>
       <dl className="facts">
         <div>
@@ -72,27 +68,34 @@ export default async function ProjectPage({ params }: Props) {
           <dt>Company</dt>
           <dd>{p.company}</dd>
         </div>
+        <div>
+          <dt>When</dt>
+          <dd>{p.period}</dd>
+        </div>
         {p.integrations && (
           <div>
             <dt>Integrations</dt>
-            <dd>{p.integrations.join(" · ")}</dd>
+            <dd>{p.integrations.join(", ")}</dd>
           </div>
         )}
       </dl>
-      {(p.liveUrl || p.repo) && (
-        <p className="actions">
-          {p.liveUrl && (
-            <a href={p.liveUrl} className="btn" target="_blank" rel="noopener noreferrer">
-              Visit live site <ArrowIcon width={18} height={18} />
-            </a>
-          )}
-          {p.repo && (
-            <a href={p.repo} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-              View source on GitHub
-            </a>
-          )}
-        </p>
-      )}
+      <div className="ctas">
+        {inShowcase && (
+          <Link href={`/#project-${p.slug}`} className="btn solid">
+            Try it on this site
+          </Link>
+        )}
+        {p.liveUrl && (
+          <a href={p.liveUrl} className="btn" target="_blank" rel="noopener noreferrer">
+            Visit the live site
+          </a>
+        )}
+        {p.repo && (
+          <a href={p.repo} className="btn" target="_blank" rel="noopener noreferrer">
+            View source on GitHub
+          </a>
+        )}
+      </div>
 
       <h2>What I built</h2>
       <div className="highlights">
@@ -137,11 +140,18 @@ export default async function ProjectPage({ params }: Props) {
       )}
 
       <h2>Tech stack</h2>
-      <ul className="tags">
+      <ul className="stack">
         {p.stack.map((s) => (
           <li key={s}>{s}</li>
         ))}
       </ul>
+
+      <div className="next">
+        <p>Want something like {p.name} built?</p>
+        <Link href="/#contact" className="btn">
+          Get in touch
+        </Link>
+      </div>
     </article>
   );
 }

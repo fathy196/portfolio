@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans, Roboto_Slab } from "next/font/google";
-import Sidebar from "@/components/Sidebar";
-import { themeScript } from "@/components/ThemeToggle";
+import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
+import SiteHeader from "@/components/SiteHeader";
 import { experience, ogImages, site } from "@/lib/data";
 import "./globals.css";
 
-const sans = Noto_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
-const slab = Roboto_Slab({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-slab", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display", display: "swap" });
+const body = Public_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${site.url}/`),
@@ -38,10 +37,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0f4c5c" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1f26" },
-  ],
+  themeColor: "#F3F5F7",
 };
 
 const personLd = {
@@ -60,22 +56,22 @@ const personLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${slab.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Sidebar />
-        <main id="main" className="content">
-          {children}
-          <footer className="site-footer">
-            © {new Date().getFullYear()} {site.name} · Built with Next.js
-          </footer>
-        </main>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <footer className="wrap site-footer">
+          <span>
+            © {new Date().getFullYear()} {site.name}, backend developer
+          </span>
+          <span>{site.location}, open to remote work</span>
+        </footer>
       </body>
     </html>
   );

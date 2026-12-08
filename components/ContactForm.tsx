@@ -28,30 +28,24 @@ export default function ContactForm() {
 
   return (
     <form className="form" onSubmit={onSubmit} action={site.formspree} method="post">
-      <div className="form-row">
-        <label>
-          <span>Name</span>
-          <input name="name" autoComplete="name" required />
-        </label>
-        <label>
-          <span>Email</span>
-          <input name="email" type="email" autoComplete="email" required />
-        </label>
-      </div>
       <label>
-        <span>Subject</span>
-        <input name="subject" required />
+        Your name
+        <input name="name" autoComplete="name" required />
       </label>
       <label>
-        <span>Message</span>
+        Your email
+        <input name="email" type="email" autoComplete="email" required />
+      </label>
+      <label>
+        Message
         <textarea name="message" rows={5} required />
       </label>
-      <button className="btn" type="submit" disabled={status === "sending"}>
+      <button className="btn solid" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send message"}
       </button>
       <p className="form-status" role="status" aria-live="polite">
-        {status === "sent" && "Thanks! Your message has been sent."}
-        {status === "error" && `Something went wrong — please email me at ${site.email}.`}
+        {status === "sent" && "Message sent. I'll reply by email."}
+        {status === "error" && `That didn't send. Email me at ${site.email} instead.`}
       </p>
     </form>
   );
