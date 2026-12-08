@@ -33,7 +33,7 @@ export default function Home() {
         <dl className="stats">
           <div>
             <dt>Years of experience</dt>
-            <dd>3+</dd>
+            <dd>2+</dd>
           </div>
           <div>
             <dt>Production platforms</dt>

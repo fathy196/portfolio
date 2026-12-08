@@ -13,7 +13,7 @@ export const site = {
   description:
     "Fathy Abdelkader is a Backend Developer based in Egypt, building scalable web applications and RESTful APIs with PHP, Laravel, and MySQL. Explore projects, experience, and skills.",
   summary:
-    "Backend Developer with 3+ years of experience designing, building, and maintaining scalable web applications and RESTful APIs using PHP, Laravel, and MySQL. I care about clean architecture, secure and well-tested code, and fast, reliable systems — from payment gateway integrations to queues, caching, and CI/CD.",
+    "Backend Developer with 2+ years of experience designing, building, and maintaining scalable web applications and RESTful APIs using PHP, Laravel, and MySQL. I care about clean architecture, secure and well-tested code, and fast, reliable systems — from payment gateway integrations to queues, caching, and CI/CD.",
   keywords: [
     "Fathy Abdelkader",
     "Backend Developer",
@@ -527,9 +527,9 @@ export const skills: { group: string; items: string[] }[] = [
       "Live market prices",
     ],
   },
-  { group: "Databases", items: ["MySQL", "SQLite", "SQL Server", "Eloquent ORM", "Query Optimization"] },
-  { group: "Architecture", items: ["OOP", "SOLID", "MVC / HMVC", "Design Patterns", "Microservices", "Queues"] },
-  { group: "Testing & Tools", items: ["PHPUnit", "Postman", "Xdebug", "Git & GitHub", "CI/CD", "Linux"] },
+  { group: "Databases", items: ["MySQL", "SQLite", "SQL Server", "Redis", "Eloquent ORM", "Query Optimization"] },
+  { group: "Architecture", items: ["OOP", "SOLID", "MVC / HMVC", "Design Patterns", "Microservices", "Queues & workers"] },
+  { group: "Testing & Tools", items: ["PHPUnit", "Pest", "Postman", "Xdebug", "Git & GitHub", "GitHub Actions", "CI/CD", "Docker", "Linux"] },
 ];
 
 export const education = {
