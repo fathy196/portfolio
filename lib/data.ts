@@ -164,6 +164,7 @@ export const projects: Project[] = [
       "Smart travel-planning platform where travelers answer a few questions and AI builds a day-by-day plan with verified places, budgets, and booking links — plus destination matching, an AI assistant, and travel tools.",
     description:
       "Voygo helps travelers from Saudi Arabia and the Gulf plan trips that fit their taste and budget. Google Gemini generates a full itinerary, which is checked against real places and priced in SAR, while travelers can match destinations to their preferences, chat with an AI assistant, and use practical tools on the road. I built the Laravel API that serves the website and the iOS and Android apps, plus the admin dashboard.",
+    liveUrl: "https://front.kazamiza.com/voygo/",
     highlights: [
       {
         title: "AI itinerary generation",
@@ -431,6 +432,7 @@ export const projects: Project[] = [
       "Bilingual marketplace for evening gatherings: venues publish lounges, events, and artists for booking, and service providers sell packages — with wallet escrow, subscriptions, and accounting sync to Daftra.",
     description:
       "Sahrah Oud connects customers with evening entertainment. Venue companies list lounges and events with their artists, customers book and review them, and service providers offer packages that customers order. I built the Laravel backend behind the customer app, the provider and company apps, and the admin panel, including payments held in a wallet until orders are completed and automatic invoicing in Daftra.",
+    liveUrl: "https://sahratoud.com/",
     highlights: [
       {
         title: "Four-sided platform",
